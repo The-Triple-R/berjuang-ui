@@ -16,9 +16,10 @@ const chartConfig = {
 };
 
 function DashboardAreaChart({ chartData }) {
-  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
+  const [pickedYear, setPickedYear] = useState(null);
 
   const yearsData = [...new Set(chartData.map((item) => item.year))].sort((a, b) => b - a);    // Example: [2025, 2024, 2023]
+  const selectedYear = pickedYear ?? yearsData[0] ?? new Date().getFullYear();
 
   const finalChartData = chartData.filter((item) => item.year == selectedYear);
 
@@ -29,7 +30,7 @@ function DashboardAreaChart({ chartData }) {
       <CardHeader>
         <CardTitle className='flex justify-between items-center text-xl md:text-2xl font-bold'>
           {langData[lang].dashboardPage.areaChartTitle}
-          <SelectYear yearsData={yearsData} selectedYear={selectedYear} setSelectedYear={setSelectedYear} />
+          <SelectYear yearsData={yearsData} selectedYear={selectedYear} setSelectedYear={setPickedYear} />
         </CardTitle>
         <CardDescription>{langData[lang].dashboardPage.areaChartDesc}</CardDescription>
       </CardHeader>
